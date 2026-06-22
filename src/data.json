@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "name": "Colegio UE Integral Ángel Móttola C.A",
+    "email": "direccion@angelmottola.edu",
+    "overallProgress": 15,
+    "steps": [
+      { "id": 1, "title": "Wizard Inicial Completado", "status": "completed", "completedAt": "2026-06-10T10:00:00.000Z" },
+      { "id": 2, "title": "Envío de Encuesta de Registro", "status": "completed", "completedAt": "2026-06-12T14:30:00.000Z" },
+      { "id": 3, "title": "Recepción de Data Institucional", "status": "in_progress", "completedAt": null },
+      { "id": 4, "title": "Carga de Alumnos", "status": "pending", "completedAt": null },
+      { "id": 5, "title": "Carga de Profesores", "status": "pending", "completedAt": null },
+      { "id": 6, "title": "Configuración de Malla Curricular", "status": "pending", "completedAt": null },
+      { "id": 7, "title": "Configuración de Competencias", "status": "pending", "completedAt": null },
+      { "id": 8, "title": "Kick-off Técnico Inicial", "status": "pending", "completedAt": null },
+      { "id": 9, "title": "Inducción a Profesores", "status": "pending", "completedAt": null },
+      { "id": 10, "title": "Inducción Administrativa", "status": "pending", "completedAt": null },
+      { "id": 11, "title": "Certificación de Reportes", "status": "pending", "completedAt": null }
+    ],
+    "modules": {
+      "mallaCurricular": false,
+      "competencias": false,
+      "induccionTecnica": false
+    },
+    "dashDeployed": true,
+    "uploads": []
+  },
+  {
+    "id": 2,
+    "name": "U.E.P Santa Marta",
+    "email": "coordinacion@santamarta.edu",
+    "overallProgress": 45,
+    "steps": [
+      { "id": 1, "title": "Wizard Inicial Completado", "status": "completed", "completedAt": "2026-06-01T09:15:00.000Z" },
+      { "id": 2, "title": "Envío de Encuesta de Registro", "status": "completed", "completedAt": "2026-06-03T11:00:00.000Z" },
+      { "id": 3, "title": "Recepción de Data Institucional", "status": "completed", "completedAt": "2026-06-08T16:45:00.000Z" },
+      { "id": 4, "title": "Carga de Alumnos", "status": "completed", "completedAt": "2026-06-10T10:30:00.000Z" },
+      { "id": 5, "title": "Carga de Profesores", "status": "completed", "completedAt": "2026-06-11T14:20:00.000Z" },
+      { "id": 6, "title": "Configuración de Malla Curricular", "status": "in_progress", "completedAt": null },
+      { "id": 7, "title": "Configuración de Competencias", "status": "pending", "completedAt": null },
+      { "id": 8, "title": "Kick-off Técnico Inicial", "status": "pending", "completedAt": null },
+      { "id": 9, "title": "Inducción a Profesores", "status": "pending", "completedAt": null },
+      { "id": 10, "title": "Inducción Administrativa", "status": "pending", "completedAt": null },
+      { "id": 11, "title": "Certificación de Reportes", "status": "pending", "completedAt": null }
+    ],
+    "modules": {
+      "mallaCurricular": true,
+      "competencias": false,
+      "induccionTecnica": false
+    },
+    "dashDeployed": true,
+    "uploads": []
+  }
+]

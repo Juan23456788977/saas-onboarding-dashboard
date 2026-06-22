@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ──
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // CEO por email (bootstrap seguro — no depende de que el doc exista)
+    function isCeoEmail() {
+      return request.auth != null && request.auth.token.email == 'jcortez@akdemia.com';
+    }
+
+    // CEO por rol en Firestore (después del primer login)
+    function isCeoRole() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ceo';
+    }
+
+    function isCeo() {
+      return isCeoEmail() || isCeoRole();
+    }
+
+    function isAdvisor() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'advisor';
+    }
+
+    // ── Colección: users ──
+    match /users/{userId} {
+      // Cada usuario puede leer y crear su propio perfil
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      allow read: if isCeo();
+      // Auto-creación del perfil en el primer login
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      // Solo CEO puede modificar o eliminar perfiles de otros
+      allow update: if isAuthenticated() && (request.auth.uid == userId || isCeo());
+      allow delete: if isCeo();
+    }
+
+    // ── Colección: tenants ──
+    match /tenants/{tenantId} {
+      allow read, write: if isCeo();
+      allow read, write: if isAdvisor()
+        && resource != null
+        && resource.data.pmEmail == request.auth.token.email;
+      // Portal del colegio: lectura con token (implementado en el frontend con query)
+      allow read: if resource != null && resource.data.accessToken != null;
+
+      // Sub-colección de uploads
+      match /uploads/{uploadId} {
+        allow read: if isCeo();
+        allow read: if isAdvisor()
+          && exists(/databases/$(database)/documents/tenants/$(tenantId))
+          && get(/databases/$(database)/documents/tenants/$(tenantId)).data.pmEmail == request.auth.token.email;
+        // Escritura: asesores autenticados o upload anónimo del colegio
+        allow create: if true;
+        allow update, delete: if isAuthenticated();
+      }
+    }
+
+    // ── Colección: settings ──
+    match /settings/{doc} {
+      // Cualquier usuario autenticado puede leer (necesitan las plantillas para subir data)
+      allow read: if isAuthenticated();
+      // Solo CEO puede modificar
+      allow write: if isCeo();
+    }
+
+    // ── Colección: notifications ──
+    match /notifications/{notifId} {
+      allow read: if isCeo();
+      allow read: if isAdvisor()
+        && resource != null
+        && resource.data.advisorEmail == request.auth.token.email;
+      allow create: if true; // sistema y colegios crean notificaciones
+      allow update: if isAuthenticated();
+      allow delete: if isCeo();
+    }
+
+    // ── Colección: logs ──
+    match /logs/{logId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isCeo();
+    }
+  }
+}
